@@ -12,7 +12,7 @@ import org.springframework.context.annotation.Profile;
 public class TestConfig {
 
     @Bean
-    public HazelcastInstance hazelcastInstance() {
+    public HazelcastInstance testHazelcastInstance() {
         // Создаем реальный embedded Hazelcast для тестов
         Config config = new Config();
         config.setClusterName("test-cluster");

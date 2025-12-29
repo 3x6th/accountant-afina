@@ -6,3 +6,26 @@ spring:
     username: ${SPRING_DATASOURCE_USERNAME}
     password: ${SPRING_DATASOURCE_PASSWORD}
     url: ${SPRING_DATASOURCE_URL}
+
+app:
+  default-admin:
+    username: ${DEFAULT_ADMIN_USERNAME}
+    password: ${DEFAULT_ADMIN_PASSWORD}
+    email: ${DEFAULT_ADMIN_EMAIL}
+    full-name: ${DEFAULT_ADMIN_FULL_NAME}
+
+hazelcast:
+  cluster-name: accountant-cluster
+  instance-name: accountant-instance-prod
+  port: 5701
+  port-count: 10
+  tcp-ip-members: ${HAZELCAST_MEMBERS:accountant-app-1,accountant-app-2}
+  network-interface: ${HAZELCAST_NETWORK_INTERFACE:172.20.*.*}
+  backup-count: 1
+  read-backup-data: true
+  eviction-size: 10000
+  io-thread-count: 4
+  operation-thread-count: 4
+  event-thread-count: 4
+  heartbeat-interval-seconds: 5
+  max-no-heartbeat-seconds: 60

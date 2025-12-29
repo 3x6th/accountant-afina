@@ -16,10 +16,6 @@ public class HazelcastRateLimiterService {
     private final HazelcastInstance hazelcastInstance;
     private final RateLimiterProperties rateLimiterProperties;
 
-//    private static final int MAX_REQUESTS = 100;      // 100 запросов
-//    private static final int TIME_WINDOW = 60;        // за 60 секунд
-//    private static final String MAP_NAME = "rate-limiter-store";
-
     // Эта мапа видна всем инстансам приложения
     private IMap<String, RateLimitData> getRateLimitMap() {
         return hazelcastInstance.getMap(rateLimiterProperties.getMapName());

@@ -8,3 +8,10 @@ spring:
     database-platform: org.hibernate.dialect.H2Dialect
     hibernate:
       ddl-auto: create-drop
+
+app:
+  default-admin:
+    username: superadmin
+    password: Admin123!
+    email: superadmin@afina70.ru
+    full-name: Супер Администратор

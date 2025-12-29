@@ -20,6 +20,11 @@ spring:
         format_sql: true
     show-sql: true # Показывать SQL в логах
 
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:api-cms-schema.sql
+
   devtools:
     restart:
       enabled: true
@@ -36,6 +41,24 @@ rate-limiter:
   map-name: rate-limiter-store
   time-to-live-seconds: 120
   max-idle-seconds: 60
+
+hazelcast:
+  cluster-name: accountant-cluster-dev
+  instance-name: accountant-instance-dev
+  port: 5701
+  port-count: 5
+  tcp-ip-members: "127.0.0.1"
+  network-interface: ""
+  backup-count: 0
+  read-backup-data: false
+  eviction-size: 5000
+  eviction-policy: LRU
+  max-size-policy: PER_NODE
+  io-thread-count: 2
+  operation-thread-count: 2
+  event-thread-count: 1
+  heartbeat-interval-seconds: 10
+  max-no-heartbeat-seconds: 120
 
 # Swagger
 springdoc:
